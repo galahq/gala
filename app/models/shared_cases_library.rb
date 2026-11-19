@@ -20,8 +20,8 @@ class SharedCasesLibrary
     @id = nil
     @slug = 'shared'
     @url = ''
-    @background_color = 'rgba(255, 255, 255, 0.3)'
-    @foreground_color = 'rgba(255, 255, 255, 0.4)'
+    @background_color = 'rgba(17, 17, 17, 0.9)'
+    @foreground_color = 'rgba(255, 255, 255, 0.9)'
   end
 
   def name

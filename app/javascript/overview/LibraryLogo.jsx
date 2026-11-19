@@ -25,7 +25,7 @@ const LibraryLogo = ({
     }
     {...library}
   >
-    <Logo src={library.logoUrl} />
+    <Logo src={library.logoUrl} alt={library.name} />
   </Container>
 )
 export default LibraryLogo
@@ -49,13 +49,23 @@ const Container = styled.a`
   }
 
   &[href]:hover,
-  &:focus {
+  &:focus-visible {
     background-color: ${p => opacify(0.1, p.backgroundColor)};
     border-bottom-color: ${p => opacify(0.1, p.foregroundColor)};
-    outline: none;
     box-shadow: 0px 8px 80px 0px #ebeae4d0;
     box-shadow: 0px 2px 4px hsla(209, 80%, 10%, 0.05),
       0px 8px 24px hsla(209, 80%, 10%, 0.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #111, 0px 2px 4px hsla(209, 80%, 10%, 0.05),
+      0px 8px 24px hsla(209, 80%, 10%, 0.2);
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
   }
 `
 const Logo = styled.img`
