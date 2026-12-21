@@ -223,6 +223,13 @@ const MinimalLink = styled.a`
   font-size: 14px;
   padding: 10px;
 
+  /* :focus/:active listed so the global brand-purple a:focus rule
+     (blueprint-theme.scss) can't recolor these links on the dark page */
+  &:focus,
+  &:active {
+    color: #c8dbef;
+  }
+
   &:hover {
     color: white;
   }

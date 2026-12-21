@@ -106,7 +106,9 @@ function whenOneColumn (style) {
   `
 }
 
-export const Container = styled.div`
+// Stable class so global CSS (focus ring in blueprint-theme.scss) can treat
+// this light-blue card as a light surface.
+export const Container = styled.div.attrs({ className: 'TitleCard' })`
   background-color: hsl(209, 83%, 90%);
   display: grid;
   height: 100%;

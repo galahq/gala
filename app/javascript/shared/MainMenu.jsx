@@ -83,10 +83,14 @@ const HelpButton = injectIntl(styled.a.attrs({
   'aria-label': p => p.intl.formatMessage({ id: 'helpers.help' }),
 })`
   margin-right: 1.5em;
-  opacity: 0.5;
+  /* opacity dims the focus ring too (it's painted by this element). At 0.5 the
+     ring was ~3.1:1 on the navbar and the icon ~4.1:1; 0.7 gives the icon 6.7:1 at
+     rest, and focus goes to full opacity so the ring gets its full 8:1. */
+  opacity: 0.7;
   transition: opacity 0.1s ease-out;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     opacity: 1;
   }
 `)
@@ -115,9 +119,4 @@ const ButtonRow = styled.button.attrs({ type: 'button' })`
   margin: 0;
   color: inherit;
   font: inherit;
-
-  &:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 2px;
-  }
 `
