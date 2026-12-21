@@ -46,6 +46,9 @@ const Container = styled.a`
 
   ${TitleCardContainer} & {
     left: 10px;
+    /* Rendered before the (position: relative) cover image for tab order,
+       so lift it above */
+    z-index: 1;
   }
 
   &[href]:hover,

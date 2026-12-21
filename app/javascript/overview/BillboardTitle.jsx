@@ -70,6 +70,8 @@ export const UnconnectedBillboardTitle = ({
   return (
     <Container>
       <TitleCard.Container>
+        {!minimal && !editing && <LibraryLogo library={library} />}
+
         <TitleCard.Image src={coverUrl}>
           {!minimal && editing && (
             <ActiveStorageProvider
@@ -156,8 +158,6 @@ export const UnconnectedBillboardTitle = ({
             />
           )}
         </TitleCard.Authors>
-
-        {!minimal && !editing && <LibraryLogo library={library} />}
       </TitleCard.Container>
     </Container>
   )
