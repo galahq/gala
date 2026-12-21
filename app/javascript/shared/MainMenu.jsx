@@ -17,7 +17,6 @@ import {
 
 import Identicon from 'shared/Identicon'
 import { Orchard, ignoreClientError } from 'shared/orchard'
-import { acceptKeyboardClick } from 'shared/keyboard'
 
 
 class MainMenu extends React.Component {
@@ -103,8 +102,22 @@ const Row = styled.div`
   align-items: center;
   cursor: pointer;
 `
-const ButtonRow = styled(Row).attrs({
-  role: 'button',
-  tabindex: '0',
-  onKeyPress: () => acceptKeyboardClick,
-})``
+// A real <button>: natively focusable and Enter/Space-activatable. Blueprint's
+// Popover adds aria-expanded/aria-haspopup to it and toggles on click/keydown.
+const ButtonRow = styled.button.attrs({ type: 'button' })`
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+`
