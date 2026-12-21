@@ -73,9 +73,9 @@ describe('LinkedResourceDialog', () => {
     const definition = () =>
       document.getElementById(connection.getAttribute('aria-describedby')).textContent
 
-    expect(definition()).toMatch(/journal article/)
+    expect(definition()).toMatch(/Publications mentioning/)
     fireEvent.change(connection, { target: { value: 'implementation' } })
-    expect(definition()).toMatch(/put into practice/)
+    expect(definition()).toMatch(/being taught or used/)
   })
 
   it('puts the identifiers before the name', () => {
