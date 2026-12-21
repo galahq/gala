@@ -10,11 +10,10 @@ div#container,
 }
 
 .footer {
-  background-color: #1d3f5e;
-  border-top: #193c5b solid 2px;
-  color: #FAF9F5AA;
+  background-color: #294966;
+  border-top: #274865 solid 2px;
+  color: #abb6bf;
   font-size: 90%;
-  opacity: 0.5;
 
   &__container {
     display: flex;
@@ -38,7 +37,7 @@ div#container,
     }
 
     a {
-      color: #FAF9F5AA !important;
+      color: #abb6bf !important;
 
       &:hover {
         color: #FAF9F5 !important;
