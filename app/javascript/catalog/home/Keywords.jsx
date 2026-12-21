@@ -59,11 +59,12 @@ const GroupContainer = styled.div`
   break-inside: avoid;
 
   h3 {
-    color: #ebeae4;
+    /* Dimmest solid cream that clears WCAG 4.5:1 on the #35536f page (4.55:1).
+       Was #ebeae4 at opacity 0.5 → 2.9:1. */
+    color: #bec4c7;
     font-size: 90%;
     font-weight: 600;
     margin-bottom: 0;
-    opacity: 0.5;
     text-transform: uppercase;
   }
 
