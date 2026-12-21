@@ -93,4 +93,15 @@ RSpec.describe 'Public utility routes', type: :request do
       'error' => 'You need to sign in or sign up before continuing.'
     )
   end
+
+  # A request with no locale of its own once inherited the previous request's,
+  # because the thread kept it.
+  it 'does not carry one request’s locale into the next' do
+    get '/runtime/stats', params: { locale: 'es' }
+    expect(response.parsed_body['error']).to start_with 'Tienes que'
+
+    get '/runtime/stats'
+    expect(response.parsed_body['error'])
+      .to eq 'You need to sign in or sign up before continuing.'
+  end
 end

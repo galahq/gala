@@ -47,6 +47,9 @@ class ApplicationController < ActionController::Base
     reader_signed_in? ? '/403' : new_reader_session_path
   end
 
+  # Always assigns a locale. During a request Rails routes I18n.locale= through
+  # ActionView::I18nProxy, which ignores nil, so assigning nil would leave the
+  # locale of the previous request served on this thread.
   def set_locale
     I18n.locale = if params[:locale]
                     params[:locale]
@@ -54,7 +57,8 @@ class ApplicationController < ActionController::Base
                     current_reader.locale
                   else
                     http_accept_language
-                      .compatible_language_from I18n.available_locales
+                      .compatible_language_from(I18n.available_locales) ||
+                      I18n.default_locale
                   end
   rescue I18n::InvalidLocale
     I18n.locale = :en
