@@ -108,7 +108,7 @@ const CaseBlock = ({
   authors,
 }) => (
   <Cell>
-    <a href={url}>
+    <CaseLink href={url}>
       <TitleCard
         authors={authors}
         coverUrl={coverUrl}
@@ -116,6 +116,16 @@ const CaseBlock = ({
         photoCredit={photoCredit}
         title={title}
       />
-    </a>
+    </CaseLink>
   </Cell>
 )
+
+// Block-level so the global keyboard focus ring (blueprint-theme.scss) outlines the
+// whole card. As a default inline <a> wrapping a block card, its outline was drawn
+// around empty line boxes and was effectively invisible. The 2px-offset ring lands
+// in the grid gap / section padding, so CatalogSection's overflow: hidden keeps it.
+const CaseLink = styled.a`
+  display: block;
+  height: 100%;
+  border-radius: 2pt;
+`

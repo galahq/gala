@@ -20,19 +20,19 @@ const Categories = () => {
     <>
       <Section spotlight title="naturalResources">
         <NaturalResourcesGrid>
-          <NaturalResourceLink tag={get('water')} />
-          <NaturalResourceLink tag={get('materials')} />
-          <NaturalResourceLink tag={get('energy')} />
-          <NaturalResourceLink tag={get('land')} />
-          <NaturalResourceLink tag={get('biosphere')} />
+          <NaturalResourceLink name="water" tag={get('water')} />
+          <NaturalResourceLink name="materials" tag={get('materials')} />
+          <NaturalResourceLink name="energy" tag={get('energy')} />
+          <NaturalResourceLink name="land" tag={get('land')} />
+          <NaturalResourceLink name="biosphere" tag={get('biosphere')} />
         </NaturalResourcesGrid>
       </Section>
 
       <Section title="globalSystems">
         <GlobalSystemsGrid>
-          <GlobalSystemLink tag={get('food')} />
-          <GlobalSystemLink tag={get('climate')} />
-          <GlobalSystemLink tag={get('health')} />
+          <GlobalSystemLink name="food" tag={get('food')} />
+          <GlobalSystemLink name="climate" tag={get('climate')} />
+          <GlobalSystemLink name="health" tag={get('health')} />
         </GlobalSystemsGrid>
       </Section>
     </>
@@ -61,6 +61,12 @@ const Section = ({ children, spotlight = false, title }) => (
 export const NaturalResourcesGrid = styled.div`
   display: flex;
   overflow-x: auto;
+  /* overflow-x: auto makes this a scroll container that clips on all sides, which
+     cut off the 2px-offset keyboard focus ring around each tile (so tabbing looked
+     like it skipped them). Pad by the ring's reach (2px offset + 2px width) and
+     cancel it with a negative margin so the layout doesn't move. */
+  padding: 4px;
+  margin: -4px;
 
   & > * {
     flex: 1;
@@ -95,6 +101,12 @@ export const NaturalResourcesGrid = styled.div`
 export const GlobalSystemsGrid = styled.div`
   display: flex;
   overflow-x: auto;
+  /* overflow-x: auto makes this a scroll container that clips on all sides, which
+     cut off the 2px-offset keyboard focus ring around each tile (so tabbing looked
+     like it skipped them). Pad by the ring's reach (2px offset + 2px width) and
+     cancel it with a negative margin so the layout doesn't move. */
+  padding: 4px;
+  margin: -4px;
 
   & > * {
     flex: 1;
@@ -115,23 +127,27 @@ export const GlobalSystemsGrid = styled.div`
   }
 `
 
-const NaturalResourceLink = ({ tag }) => (
-  <Link tag={tag} labelComponent={NaturalResourceLabel} />
+const NaturalResourceLink = ({ name, tag }) => (
+  <Link name={name} tag={tag} labelComponent={NaturalResourceLabel} />
 )
 
-const GlobalSystemLink = ({ tag }) => (
-  <Link tag={tag} labelComponent={GlobalSystemLabel} />
+const GlobalSystemLink = ({ name, tag }) => (
+  <Link name={name} tag={tag} labelComponent={GlobalSystemLabel} />
 )
 
 
-const Link = ({ tag, labelComponent: Label }) => (
-  <LinkContainer href={tag && `/catalog/search?tags[]=${tag.name}`}>
-    <img alt="" src={require(`images/category-${tag?.name || 'water'}.jpg`)} />
+// The href comes from the fixed category name rather than the async-loaded tag:
+// an <a> without href isn't focusable, so while tags load (or if one is missing)
+// the tile would drop out of the tab order.
+const Link = ({ name, tag, labelComponent: Label }) => (
+  <LinkContainer href={`/catalog/search?tags[]=${name}`}>
+    <img alt="" src={require(`images/category-${name}.jpg`)} />
     <Label>{tag?.displayName}</Label>
   </LinkContainer>
 )
 
 const LinkContainer = styled.a`
+  display: block;
   border-radius: 4pt;
   position: relative;
 
