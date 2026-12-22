@@ -98,14 +98,18 @@ const InnerContainer = styled.div`
 
 const ReadMoreLink = styled.a`
   font: 12pt ${p => p.theme.sansFont};
-  color: #277a2e;
+  /* Minimum WCAG 4.5:1 on the cream card (#EBEAE4): 4.51:1 (5.4:1 on white,
+     the lightest the faded edge gets). Was #277a2e → 4.46:1. */
+  color: #27792e;
   position: absolute;
   bottom: -0.75em;
   left: 50%;
   transform: translateX(-50%);
 
-  &:hover {
-    color: #277a2e;
+  /* :focus listed so blueprint-theme.scss's global purple a:focus can't recolor it */
+  &:hover,
+  &:focus {
+    color: #27792e;
     text-decoration: underline;
   }
 `
