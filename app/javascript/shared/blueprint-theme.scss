@@ -25,11 +25,9 @@
   --bp-intent-primary-rest: hsl(256, 60%, 57%);
   --bp-intent-primary-hover: hsl(256, 47%, 50%);
   --bp-intent-primary-active: hsl(255, 43%, 43%);
-
-  /* Success intent → Gala green ($green ramp). VERIFIED → rgb(66,158,74) at rest. */
-  --bp-intent-success-rest: hsl(125, 41%, 44%);
-  --bp-intent-success-hover: hsl(125, 45%, 37%);
-  --bp-intent-success-active: hsl(125, 52%, 32%);
+  --bp-intent-success-rest: hsl(125, 41%, 35%);
+  --bp-intent-success-hover: hsl(125, 45%, 30%);
+  --bp-intent-success-active: hsl(125, 52%, 26%);
 
   --bp-emphasis-focus-color: #d2c9ef;
 

@@ -3,7 +3,7 @@
  */
 
 import styled, { css } from 'styled-components'
-import { NavLink } from 'react-router-dom'
+import { Link as RouterLink, NavLink } from 'react-router-dom'
 
 export const Title = styled.h2`
   color: #faf9f5;
@@ -105,7 +105,10 @@ export const AddButton = styled.button.attrs({
   className: 'bp6-button bp6-icon-add',
 })``
 
-export const AssessmentButton = styled(Link).attrs({
+// A plain router link, NOT the TOC row `Link` above: that one forces the row's
+// text color (#ebeae4 !important) and row hover/aria-current fills onto the
+// button, leaving it dimmer than every other success-intent button.
+export const AssessmentButton = styled(RouterLink).attrs({
   className: 'bp6-button bp6-fill bp6-icon-properties bp6-intent-success',
 })`
   margin-top: 1em;
