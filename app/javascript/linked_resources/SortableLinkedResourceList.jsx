@@ -283,11 +283,6 @@ const LinkedResourceTag = styled.button.attrs({
   cursor: pointer;
   font-family: inherit;
 
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--bp-emphasis-focus-color);
-  }
-
   &:hover {
     color: black !important;
   }

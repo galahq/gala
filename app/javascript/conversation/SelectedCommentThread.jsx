@@ -257,7 +257,7 @@ const Container = styled.div.attrs({ 'data-testid': 'SelectedCommentThread' })`
   }
 `
 
-const CommentsContainer = styled.div`
+const CommentsContainer = styled.div.attrs({ className: 'o-surface-light' })`
   margin-top: 30px;
   padding: 30px;
   background-color: #ebeae4;

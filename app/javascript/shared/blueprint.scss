@@ -15,11 +15,6 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0 0 10px;
 }
 
-// Focus ring color is surface-aware and lives in blueprint-theme.scss.
-*:focus {
-  outline-offset: 2px;
-}
-
 .bp6-toast-container {
   z-index: 500;
 }

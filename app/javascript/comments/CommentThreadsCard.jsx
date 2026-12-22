@@ -113,7 +113,7 @@ export default injectIntl(
   )(CommentThreadsCard)
 )
 
-const List = styled.ol`
+const List = styled.ol.attrs({ className: 'o-surface-light' })`
   margin: 0;
   padding: 0;
   min-height: 1em;

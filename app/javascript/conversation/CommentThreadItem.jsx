@@ -196,12 +196,7 @@ const CommentThreadLink = styled(Link)`
   }
 
   &:focus {
-    outline: none;
-    & ${CommentCount} {
-      border: 3px rgb(210, 201, 239) solid;
-      margin: -5px -10px;
-      padding: 2px 7px;
-    }
+    outline-offset: -4px;
   }
 
   .bp6-focus-disabled & {

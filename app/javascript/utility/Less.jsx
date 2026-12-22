@@ -106,9 +106,7 @@ const ReadMoreLink = styled.a`
   left: 50%;
   transform: translateX(-50%);
 
-  /* :focus listed so blueprint-theme.scss's global purple a:focus can't recolor it */
-  &:hover,
-  &:focus {
+  &:hover {
     color: #27792e;
     text-decoration: underline;
   }

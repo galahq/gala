@@ -92,7 +92,7 @@ function ResponseForm ({
 
 export default commentFormConnector(ResponseForm)
 
-const Container = styled.div`
+const Container = styled.div.attrs({ className: 'o-surface-light' })`
   flex-shrink: 0;
   background-color: #ebeae4;
   border-top: 1px solid #bfbdac;
@@ -129,7 +129,9 @@ const Input = styled.div.attrs({ className: 'bp6-card' })`
   line-height: 1.3;
   &:focus-within {
     outline: none;
-    box-shadow: 0 0 0 1px #7351d4, 0 0 0 3px rgba(115, 81, 212, 0.3),
+    /* Ring color from blueprint-theme.scss ("Keyboard focus"). */
+    box-shadow: 0 0 0 1px var(--bp-emphasis-focus-color),
+      0 0 0 3px color-mix(in srgb, var(--bp-emphasis-focus-color) 30%, transparent),
       inset 0 1px 1px rgba(16, 22, 26, 0.2);
   }
   & .public-DraftEditorPlaceholder-root {

@@ -330,9 +330,10 @@ h2.admin__title
     padding: 0 10px
     vertical-align: middle
 
+    // Ring color from blueprint-theme.scss ("Keyboard focus")
     &:focus
-      border-color: #7351d4
-      box-shadow: 0 0 0 1px #7351d4, 0 0 0 3px rgba(115, 81, 212, 0.2)
+      border-color: var(--bp-emphasis-focus-color)
+      box-shadow: 0 0 0 1px var(--bp-emphasis-focus-color), 0 0 0 3px color-mix(in srgb, var(--bp-emphasis-focus-color) 20%, transparent)
 
   .bp6-input
     width: 100%

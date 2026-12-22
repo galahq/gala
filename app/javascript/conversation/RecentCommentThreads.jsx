@@ -58,7 +58,7 @@ export default connect(
   () => ({})
 )(RecentCommentThreads)
 
-const Container = styled.div`
+const Container = styled.div.attrs({ className: 'o-surface-light' })`
   flex: 1;
   max-width: 450px;
   background-color: #ebeae4;

@@ -147,7 +147,7 @@ function communityIcon (
   return global ? 'globe' : 'social-media'
 }
 
-const Bar = styled.div`
+const Bar = styled.div.attrs({ className: 'o-surface-light' })`
   background-color: hsla(255, 100%, 95%);
   border-bottom: 4px solid #8764ea;
   border-radius: ${({ rounded }) => (rounded ? '3px' : '0')};
@@ -194,7 +194,6 @@ const CommunityName = styled.a.attrs({
 
   &:focus,
   &:hover {
-    outline: none;
     color: inhert;
 
     & .bp6-icon + span {

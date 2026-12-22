@@ -60,6 +60,10 @@ const Container = styled.a`
       0px 8px 24px hsla(209, 80%, 10%, 0.2);
   }
 
+  /* The one deliberate exception to the shared focus ring (blueprint-theme.scss,
+     "Keyboard focus"): this ring sits over an arbitrary cover photo, so no single
+     surface color can be relied on. A white band inside a dark halo contrasts with
+     whatever is underneath. */
   &:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 2px;

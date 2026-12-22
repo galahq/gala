@@ -60,7 +60,7 @@ function Announcements ({ intl }) {
 export default injectIntl(Announcements)
 
 const Container = styled.aside.attrs({
-  className: 'bp6-callout bp6-icon-star bp6-elevation-2',
+  className: 'bp6-callout bp6-icon-star bp6-elevation-2 o-surface-light',
 })`
   /* BP6's .bp6-callout:not(.bp6-minimal) (specificity 0,2,0) sets a gray
      background that would otherwise clobber this brand lavender; !important

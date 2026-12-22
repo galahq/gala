@@ -31,8 +31,7 @@
   --bp-intent-success-hover: hsl(125, 45%, 37%);
   --bp-intent-success-active: hsl(125, 52%, 32%);
 
-  /* Focus ring → brand purple. */
-  --bp-emphasis-focus-color: hsl(256, 60%, 57%);
+  --bp-emphasis-focus-color: #d2c9ef;
 
   /* Text on filled intent buttons → Gala cream (was pure white). VERIFIED → rgb(254,254,251).
      Prod compiled BP2 from Sass with `$white: hsl(60,43%,99%)`, so EVERY filled intent
@@ -51,14 +50,14 @@
 
 /* Links. BP6 doesn't expose a link token; set directly.
    VERIFIED → rgb(100,68,187) ($blue2).
-   :hover/:focus/:active are listed explicitly because BP6 ships its own
-   `a:hover { color: <blue> }` rule (specificity 0,1,1) that outranks the bare
-   `a` selector (0,0,1) — without these the link flips to Blueprint blue on
-   hover. Prod (BP2) kept the same color on hover, so hold the brand purple. */
+   :hover is listed explicitly because BP6 ships its own `a:hover { color: <blue> }`
+   rule (specificity 0,1,1) that outranks the bare `a` selector (0,0,1) — without it
+   the link flips to Blueprint blue on hover. Prod (BP2) kept the same color on hover.
+   Deliberately NOT :focus/:active: BP6 doesn't color those, and listing them here
+   (0,1,1) outranked every component's own link color (0,1,0) on focus, forcing each
+   one to restate its color for :focus. */
 a,
-a:hover,
-a:focus,
-a:active {
+a:hover {
   color: hsl(256, 47%, 50%);
 }
 
@@ -370,17 +369,6 @@ a:active {
     rgba(16, 22, 26, 0.4) 0 1px 1px 0 inset;
 }
 
-/* Dark tag-input focus glow (Keywords/Languages choosers). BP6 leaks stock blue
-   (rgba(138,187,255,.752)) + white inset rings on .bp6-active; prod shows the same
-   purple glow as a focused dark input over the recessed border (VERIFIED). Match it. */
-.bp6-dark .bp6-tag-input.bp6-active {
-  box-shadow:
-    0 0 0 1px rgb(115, 80, 211),
-    0 0 0 3px rgba(115, 80, 211, 0.3),
-    rgba(16, 22, 26, 0.3) 0 0 0 1px inset,
-    rgba(16, 22, 26, 0.4) 0 1px 1px 0 inset;
-}
-
 /* LinkedResources help popover: BP6's dark popover content/arrow is a cool grey (#2f343c);
    match the rest of Gala's dark surfaces (navy). Scoped via popoverClassName so other
    popovers are unaffected. */
@@ -648,93 +636,84 @@ a:active {
   line-height: 17px;
 }
 
-/* Input focus glow. On keyboard focus prod shows a Gala-PURPLE ring + glow
-   (`FocusStyleManager.onlyShowFocusOnTabs` gates it to keyboard via the
-   `bp6-focus-disabled` body class, which BP6 still uses — so mouse focus stays
-   suppressed automatically). BP6 reintroduced the ring in stock BLUE
-   (rgb(33,93,176)); recolor to brand purple to match prod exactly. */
+/* ── Keyboard focus ────────────────────────────────────────────────────────────
+   The ONE place focus-indicator color is set. Everything reads
+   --bp-emphasis-focus-color; surfaces only flip that variable, and inheritance
+   resolves nesting (a .bp6-dark block inside a light card gets the dark value).
+   Still gated to keyboard by `bp6-focus-disabled` (FocusStyleManager).
+
+   No single color clears WCAG 1.4.11's 3:1 on both Gala's navy page and its cream
+   cards (it would need luminance ≥0.34 for #35536f and ≤0.24 for #ebeae4), so:
+     - dark surfaces (default, :root + .bp6-dark): #d2c9ef — lowest 4.3:1 (#415e77
+       catalog sections); 5.1:1 body #35536f, 9.5:1 navbar #02284b
+     - light surfaces (list below): brand purple #7351d4 — lowest 3.2:1 (the
+       hsl(254,100%,87%) catalog Announcements banner), 4.25:1 #d0e6fb title card;
+       4.5:1 cream #ebeae4, 5.5:1 white
+   A new light surface: add its class to the list, or give the component the
+   `o-surface-light` class. Don't set a ring color in component styles. */
+.Card,
+.TitleCard,
+.devise-card,
+.admin-card,
+.dialog,
+.flash-editing,
+.persona,
+.Toolbar__bar--light,
+.linked-resource-tooltip .bp6-popover-content,
+#unsupported-browser .bp6-callout,
+.c-stats-map__loading-overlay,
+.c-stats-map__overlay,
+.bp6-popover:not(.bp6-dark),
+.bp6-dialog:not(.bp6-dark),
+.bp6-card:not(.bp6-dark),
+.o-surface-light {
+  --bp-emphasis-focus-color: #7351d4;
+}
+/* After the list so an element that is both (e.g. a dark header with a card class)
+   counts as dark. */
+.bp6-dark {
+  --bp-emphasis-focus-color: #d2c9ef;
+}
+
+/* Outline. BP6 hardcodes stock blue in several selectors more specific than plain
+   :focus — `.bp6-dark :focus`, tags (`.bp6-tag:focus`, offset 0), checkbox/radio
+   indicators — so all of them are listed to take the variable. Offset 2px puts the
+   ring on the surrounding surface (tags: rather than flush on the light-gray chip). */
+:focus,
+.bp6-dark :focus,
+.bp6-tag:focus,
+.bp6-dark .bp6-tag:focus,
+.bp6-control input:focus ~ .bp6-control-indicator,
+.bp6-dark .bp6-control input:focus ~ .bp6-control-indicator {
+  outline-color: var(--bp-emphasis-focus-color);
+  outline-offset: 2px;
+}
+/* Active chip in a tag input: color only — BP6's offset 0 keeps it inside the input. */
+.bp6-tag-input .bp6-tag.bp6-active,
+.bp6-dark .bp6-tag-input .bp6-tag.bp6-active {
+  outline-color: var(--bp-emphasis-focus-color);
+}
+
+/* Input focus glow (box-shadow, not outline). BP6 draws it in stock blue; prod used
+   brand purple, which is ~1.25:1 on dark inputs — so it reads the variable too. */
 .bp6-input:focus,
 .bp6-input.bp6-active {
   box-shadow:
-    0 0 0 1px rgb(115, 80, 211),
-    0 0 0 3px rgba(115, 80, 211, 0.3),
+    0 0 0 1px var(--bp-emphasis-focus-color),
+    0 0 0 3px color-mix(in srgb, var(--bp-emphasis-focus-color) 30%, transparent),
     inset 0 1px 1px rgba(16, 22, 26, 0.2);
 }
-
-/* Dark inputs: purple keyboard-focus glow over the recessed dark border. */
+/* Dark inputs: same glow over the recessed dark border. Includes the focused dark
+   tag input (Keywords/Languages choosers), where BP6 leaks stock blue + white inset
+   rings on .bp6-active. */
 .bp6-dark .bp6-input:focus,
-.bp6-dark .bp6-input.bp6-active {
+.bp6-dark .bp6-input.bp6-active,
+.bp6-dark .bp6-tag-input.bp6-active {
   box-shadow:
-    0 0 0 1px rgb(115, 80, 211),
-    0 0 0 3px rgba(115, 80, 211, 0.3),
+    0 0 0 1px var(--bp-emphasis-focus-color),
+    0 0 0 3px color-mix(in srgb, var(--bp-emphasis-focus-color) 30%, transparent),
     rgba(16, 22, 26, 0.3) 0 0 0 1px inset,
     rgba(16, 22, 26, 0.4) 0 1px 1px 0 inset;
-}
-
-/* Keyboard-focus OUTLINE (buttons, links, controls, etc.). BP6 hardcodes it stock
-   blue — rgba(33,93,176,.752) on light, rgba(138,187,255,.752) via a more-specific
-   `.bp6-dark :focus` on dark — and never reads --bp-emphasis-focus-color, so the token
-   override alone is inert. Prod applied the SAME brand-purple outline everywhere
-   (rgba(115,80,211,.5) — VERIFIED, no dark override). Recolor only (keep BP6's
-   width/style); still gated to keyboard by `bp6-focus-disabled` (FocusStyleManager).
-
-   Prod's 50%-alpha purple measured 1.2:1 on the navy body and 1.6:1 on the navbar —
-   well under WCAG 1.4.11's 3:1. No single color clears 3:1 against both the navy
-   page and the cream cards, so the ring is surface-aware:
-     - default (Gala's page is dark): light lavender #C4B5FD —
-       4.3:1 body (#35536F), 8.1:1 navbar (#02284B), 8.0:1 #1E2934
-     - light surfaces (cream .Card, light-blue .TitleCard, light Blueprint
-       popovers/dialogs/cards): brand purple #7351D4 — 4.5:1 cream (#EBEAE4),
-       4.3:1 light blue (#D0E6FB), 5.5:1 white
-   A `.bp6-dark` region nested in a light surface (the TitleCard cover photo) goes
-   back to lavender — that rule comes last so it wins at equal specificity. */
-:focus,
-.bp6-dark :focus,
-.bp6-control input:focus ~ .bp6-control-indicator,
-.bp6-dark .bp6-control input:focus ~ .bp6-control-indicator {
-  outline-color: #c4b5fd;
-}
-.Card :focus,
-.TitleCard :focus,
-.bp6-popover:not(.bp6-dark) :focus,
-.bp6-dialog:not(.bp6-dark) :focus,
-.bp6-card:not(.bp6-dark) :focus,
-.Card .bp6-control input:focus ~ .bp6-control-indicator,
-.TitleCard .bp6-control input:focus ~ .bp6-control-indicator,
-.bp6-popover:not(.bp6-dark) .bp6-control input:focus ~ .bp6-control-indicator,
-.bp6-dialog:not(.bp6-dark) .bp6-control input:focus ~ .bp6-control-indicator,
-.bp6-card:not(.bp6-dark) .bp6-control input:focus ~ .bp6-control-indicator {
-  outline-color: #7351d4;
-}
-.TitleCard .bp6-dark :focus {
-  outline-color: #c4b5fd;
-}
-
-/* Tags. BP6 gives tags their own, more specific focus rule (stock blue, and light
-   blue `rgba(138,187,255,.752)` under .bp6-dark) with `outline-offset: 0`, so the
-   global ring above never reaches them (keyword/category tags on the overview,
-   the active chip in tag inputs). Same surface-aware colors; offset 2px so the
-   ring sits on the surrounding surface rather than flush against the light-gray
-   chip (lavender on that gray is ~1.1:1). */
-.bp6-tag:focus,
-.bp6-dark .bp6-tag:focus {
-  outline-color: #c4b5fd;
-  outline-offset: 2px;
-}
-.bp6-tag-input .bp6-tag.bp6-active,
-.bp6-dark .bp6-tag-input .bp6-tag.bp6-active {
-  outline-color: #c4b5fd;
-}
-.Card .bp6-tag:focus,
-.TitleCard .bp6-tag:focus,
-.bp6-popover:not(.bp6-dark) .bp6-tag:focus,
-.bp6-dialog:not(.bp6-dark) .bp6-tag:focus,
-.bp6-card:not(.bp6-dark) .bp6-tag:focus,
-.Card .bp6-tag-input .bp6-tag.bp6-active,
-.bp6-popover:not(.bp6-dark) .bp6-tag-input .bp6-tag.bp6-active,
-.bp6-dialog:not(.bp6-dark) .bp6-tag-input .bp6-tag.bp6-active,
-.bp6-card:not(.bp6-dark) .bp6-tag-input .bp6-tag.bp6-active {
-  outline-color: #7351d4;
 }
 
 /* Non-ideal-state (empty-state) text. BP6 ships no class-based non-ideal-state

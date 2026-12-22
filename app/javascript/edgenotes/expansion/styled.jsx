@@ -17,7 +17,7 @@ export const Description = styled.span`
   max-width: 40em;
 `
 
-export const Embed = styled.div`
+export const Embed = styled.div.attrs({ className: 'o-surface-light' })`
   background-color: white;
   border-radius: 2pt;
   padding: 4px;
